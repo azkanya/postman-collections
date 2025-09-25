@@ -1,0 +1,583 @@
+{
+	"info": {
+		"_postman_id": "20ab59bd-897b-40d5-9629-d692edc2181a",
+		"name": "Starship Warehouse",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "48135390"
+	},
+	"item": [
+		{
+			"name": "Starships",
+			"item": [
+				{
+					"name": "Get a list of all starships",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}api/starships",
+							"host": [
+								"{{base_url}}api"
+							],
+							"path": [
+								"starships"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get information about the spaceship",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}api/starships/105",
+							"host": [
+								"{{base_url}}api"
+							],
+							"path": [
+								"starships",
+								"105"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get info about the current loading",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}api/starships/100",
+							"host": [
+								"{{base_url}}api"
+							],
+							"path": [
+								"starships",
+								"100"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update information about the spaceship",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"name\": \"Bazinga\",\r\n  \"capacity\": 100000,\r\n  \"volume\": 1000,\r\n  \"range\": 1,\r\n  \"status\": \"available\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}api/starships/105",
+							"host": [
+								"{{base_url}}api"
+							],
+							"path": [
+								"starships",
+								"105"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update information about the spaceship status",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "\"available\"",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}api/starships/105/status",
+							"host": [
+								"{{base_url}}api"
+							],
+							"path": [
+								"starships",
+								"105",
+								"status"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get a list of all available starships",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{bearer_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://qasandbox-production.up.railway.app/api/starships/status/available",
+							"protocol": "https",
+							"host": [
+								"qasandbox-production",
+								"up",
+								"railway",
+								"app"
+							],
+							"path": [
+								"api",
+								"starships",
+								"status",
+								"available"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create a new spaceship",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "HTTPBearer",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"name\": \"Gin\",\r\n  \"capacity\": 10000,\r\n  \"volume\": 10000,\r\n  \"range\": 10000,\r\n  \"status\": \"available\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}api/starships",
+							"host": [
+								"{{base_url}}api"
+							],
+							"path": [
+								"starships"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete the starship",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"name\": \"Bazinga\",\r\n  \"capacity\": 1,\r\n  \"volume\": 1000,\r\n  \"range\": 1,\r\n  \"status\": \"available\"\r\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}api/starships/103",
+							"host": [
+								"{{base_url}}api"
+							],
+							"path": [
+								"starships",
+								"103"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Cargo",
+			"item": [
+				{
+					"name": "All cargos in stock",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": ""
+						},
+						"url": {
+							"raw": "{{base_url}}api/inventory",
+							"host": [
+								"{{base_url}}api"
+							],
+							"path": [
+								"inventory"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "All cargos",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": ""
+						},
+						"url": {
+							"raw": "{{base_url}}api/cargo",
+							"host": [
+								"{{base_url}}api"
+							],
+							"path": [
+								"cargo"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Upload cargo",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"name\": \"bags and flies\",\r\n  \"quantity\": 1000000,\r\n  \"weight\": 1,\r\n  \"volume\": 1\r\n}"
+						},
+						"url": {
+							"raw": "https://qasandbox-production.up.railway.app/api/cargo/68",
+							"protocol": "https",
+							"host": [
+								"qasandbox-production",
+								"up",
+								"railway",
+								"app"
+							],
+							"path": [
+								"api",
+								"cargo",
+								"68"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete cargo",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": ""
+						},
+						"url": {
+							"raw": "https://qasandbox-production.up.railway.app/api/cargo/68",
+							"protocol": "https",
+							"host": [
+								"qasandbox-production",
+								"up",
+								"railway",
+								"app"
+							],
+							"path": [
+								"api",
+								"cargo",
+								"68"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Add a new cargo",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"name\": \"bugs\",\r\n  \"quantity\": 1000000,\r\n  \"weight\": 1,\r\n  \"volume\": 1\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}api/cargo",
+							"host": [
+								"{{base_url}}api"
+							],
+							"path": [
+								"cargo"
+							]
+						},
+						"description": "Generated from cURL: curl -X 'POST' \\\r\n  'https://qasandbox-production.up.railway.app/api/cargo' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"name\": \"garbage\",\r\n  \"quantity\": 1000000,\r\n  \"weight\": 1,\r\n  \"volume\": 1\r\n}"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Shipments",
+			"item": [
+				{
+					"name": "Create a new loading",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"starship_id\": 110,\r\n  \"cargo_id\": 2,\r\n  \"quantity\": 20\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://qasandbox-production.up.railway.app/api/load",
+							"protocol": "https",
+							"host": [
+								"qasandbox-production",
+								"up",
+								"railway",
+								"app"
+							],
+							"path": [
+								"api",
+								"load"
+							]
+						},
+						"description": "Generated from cURL: Curl\r\n\r\ncurl -X 'POST' \\\r\n  'https://qasandbox-production.up.railway.app/api/load' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"starship_id\": 0,\r\n  \"cargo_id\": 0,\r\n  \"quantity\": 1\r\n}'"
+					},
+					"response": []
+				},
+				{
+					"name": "Loading cancel",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"name\": \"bugs\",\r\n  \"quantity\": 1000000,\r\n  \"weight\": 1,\r\n  \"volume\": 1\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://qasandbox-production.up.railway.app/api/load/cancel/107",
+							"protocol": "https",
+							"host": [
+								"qasandbox-production",
+								"up",
+								"railway",
+								"app"
+							],
+							"path": [
+								"api",
+								"load",
+								"cancel",
+								"107"
+							]
+						},
+						"description": "Generated from cURL: curl -X 'POST' \\\r\n  'https://qasandbox-production.up.railway.app/api/cargo' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"name\": \"garbage\",\r\n  \"quantity\": 1000000,\r\n  \"weight\": 1,\r\n  \"volume\": 1\r\n}"
+					},
+					"response": []
+				},
+				{
+					"name": "Upload loading status",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "\"loading\""
+						},
+						"url": {
+							"raw": "https://qasandbox-production.up.railway.app/api/shipments/39/status",
+							"protocol": "https",
+							"host": [
+								"qasandbox-production",
+								"up",
+								"railway",
+								"app"
+							],
+							"path": [
+								"api",
+								"shipments",
+								"39",
+								"status"
+							],
+							"query": [
+								{
+									"key": "shipment_id",
+									"value": "39",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "History",
+			"item": [
+				{
+					"name": "All loadings",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"name\": \"bugs\",\r\n  \"quantity\": 1000000,\r\n  \"weight\": 1,\r\n  \"volume\": 1\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}api/history",
+							"host": [
+								"{{base_url}}api"
+							],
+							"path": [
+								"history"
+							]
+						},
+						"description": "Generated from cURL: curl -X 'POST' \\\r\n  'https://qasandbox-production.up.railway.app/api/cargo' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"name\": \"garbage\",\r\n  \"quantity\": 1000000,\r\n  \"weight\": 1,\r\n  \"volume\": 1\r\n}"
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "",
+			"type": "default"
+		},
+		{
+			"key": "bearer_token",
+			"value": "",
+			"type": "default"
+		}
+	]
+}
